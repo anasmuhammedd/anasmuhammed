@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Anas — Client Relationship Officer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a2c4e;
+    --blue: #2563eb;
+    --blue-light: #3b82f6;
+    --cream: #f8f5f0;
+    --warm-gray: #e8e4de;
+    --text: #1e293b;
+    --muted: #64748b;
+    --white: #ffffff;
+    --accent-gold: #c8a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: rgba(255,255,255,0.55);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+  }
+
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.12);
+    align-self: stretch;
+  }
+
+  .hero-contact {
+    position: absolute;
+    bottom: 40px; right: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+
+  .hero-contact a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .hero-contact a:hover { color: var(--accent-gold); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px; left: 60px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.2s;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 100px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-text p strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .motto {
+    display: inline-block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--navy);
+    border-left: 3px solid var(--accent-gold);
+    padding-left: 20px;
+    margin-top: 16px;
+    line-height: 1.4;
+  }
+
+  .skills-box {
+    background: var(--navy);
+    padding: 40px;
+    border-radius: 4px;
+  }
+
+  .skills-box h3 {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+  }
+
+  .skill-item:last-child { border-bottom: none; }
+
+  .skill-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-section {
+    background: var(--navy);
+    padding: 100px 0;
+  }
+
+  .exp-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .exp-section .section-title { color: var(--white); }
+
+  .exp-grid {
+    display: grid;
+    gap: 2px;
+  }
+
+  .exp-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 40px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .exp-card:hover { background: rgba(255,255,255,0.07); }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .exp-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  .exp-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--blue-light);
+  }
+
+  .exp-bullets li strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* ── CASE STUDIES ── */
+  .cases-section { background: var(--cream); }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .case-card {
+    background: var(--white);
+    border: 1px solid var(--warm-gray);
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(15,31,61,0.1);
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--navy);
+  }
+
+  .case-num {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .case-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .case-location {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .case-stats {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 28px;
+    padding: 20px 0;
+    border-top: 1px solid var(--warm-gray);
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .case-stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    display: block;
+  }
+
+  .case-stat-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .case-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .case-body strong { color: var(--text); font-weight: 500; }
+
+  .case-lesson {
+    margin-top: 24px;
+    padding: 20px;
+    background: var(--cream);
+    border-left: 3px solid var(--accent-gold);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  /* ── CERTS ── */
+  .certs-section {
+    background: var(--navy);
+    padding: 80px 0;
+  }
+
+  .certs-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .cert-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .cert-icon {
+    width: 44px; height: 44px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+
+  .cert-name {
+    font-size: 15px;
+    color: var(--white);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .cert-issuer {
+    font-size: 12px;
+    color: var(--accent-gold);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cream);
+    padding: 80px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    border-top: 1px solid var(--warm-gray);
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--blue); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 60px 28px; }
+    .section { padding: 70px 28px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .case-grid { grid-template-columns: 1fr; }
+    .certs-inner { grid-template-columns: 1fr; padding: 0 28px; }
+    .exp-inner { padding: 0 28px; }
+    .hero-contact { position: static; align-items: flex-start; margin-top: 40px; }
+    .scroll-hint { display: none; }
+    footer { padding: 60px 28px; flex-direction: column; align-items: flex-start; }
+    .footer-links { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Portfolio · Client Relationship Officer</p>
+  <h1>Md.<br><em>Anas</em></h1>
+  <p class="hero-sub">
+    I manage accounts, protect client relationships, and deliver under pressure.
+    Get it done, no excuses.
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">60+</span>
+      <span class="stat-label">Projects Delivered</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">$20K</span>
+      <span class="stat-label">Project Value / 4 Months</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Client Retention</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">150+</span>
+      <span class="stat-label">Leads Converted</span>
+    </div>
+  </div>
+  <div class="hero-contact">
+    <a href="mailto:anasmuhammed8945@gmail.com">anasmuhammed8945@gmail.com</a>
+    <a href="tel:+8801902844579">+880 1902 844579</a>
+    <a href="#">Dhaka, Bangladesh · Open to Remote</a>
+  </div>
+  <p class="scroll-hint">↓ Scroll</p>
+</section>
+
+<!-- ABOUT -->
+<section style="background: var(--cream); padding: 100px 0;">
+  <div class="section" style="padding-top: 0; padding-bottom: 0;">
+    <p class="section-tag reveal">About</p>
+    <h2 class="section-title reveal">Client-first.<br>Always.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          In my first four months as a Client Relationship Officer, I managed
+          <strong>60+ digital maintenance projects worth $15,000–$20,000</strong>,
+          retained 100% of my assigned accounts, and maintained a
+          <strong>30–35% profit margin</strong> through disciplined scoping and cost control.
+        </p>
+        <p>
+          I don't just manage projects — I protect relationships. When a $3,000 project
+          conflict threatened a <strong>$200,000/month account</strong>, I absorbed the
+          loss and delivered to the client's standard. That's not a policy. That's how I think.
+        </p>
+        <p>
+          Before client management, I ran outreach at Applystart — generating
+          <strong>150+ leads with a 40–60% conversion rate</strong> through email,
+          phone, and WhatsApp — and handled budget coordination at Silver Lining BD,
+          tracking expenditure across 4–10 projects simultaneously.
+        </p>
+        <span class="motto">"Get it done, no excuses."</span>
+      </div>
+      <div class="skills-box reveal">
+        <h3>Core Skills</h3>
+        <div class="skill-item"><span class="skill-dot"></span>Client Retention & SLA Management</div>
+        <div class="skill-item"><span class="skill-dot"></span>Escalation Handling</div>
+        <div class="skill-item"><span class="skill-dot"></span>Account Management</div>
+        <div class="skill-item"><span class="skill-dot"></span>Multi-channel Communication</div>
+        <div class="skill-item"><span class="skill-dot"></span>Vendor & Contractor Coordination</div>
+        <div class="skill-item"><span class="skill-dot"></span>KPI & Performance Tracking</div>
+        <div class="skill-item"><span class="skill-dot"></span>Project Scoping & Cost Control</div>
+        <div class="skill-item"><span class="skill-dot"></span>Digital Marketing</div>
+        <div class="skill-item"><span class="skill-dot"></span>Data Analytics</div>
+        <div class="skill-item"><span class="skill-dot"></span>MS Office Suite</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-section">
+  <div class="exp-inner">
+    <p class="section-tag reveal" style="color: var(--accent-gold);">Experience</p>
+    <h2 class="section-title reveal">Where I've<br>Worked</h2>
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Client Relationship Officer</div>
+            <div class="exp-company">Servisol ITeS</div>
+          </div>
+          <div class="exp-date">2025 — Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Managed <strong>6 active client accounts end-to-end</strong>, delivering 60+ maintenance projects worth $15,000–$20,000 within the first 4 months.</li>
+          <li>Retained <strong>100% of assigned client accounts</strong> by maintaining sub-48-hour response times and proactive issue resolution.</li>
+          <li>Sustained a <strong>30–35% profit margin</strong> per project through disciplined scoping, vendor selection, and cost control.</li>
+          <li>Resolved a <strong>permit violation mid-project</strong> — halted work, pulled city authorisation, restarted within compliance.</li>
+          <li>Absorbed a <strong>$3,000 project loss</strong> to protect a $200,000/month account relationship — a deliberate, calculated retention decision.</li>
+          <li>Coordinated contractor workflows across multiple vendors using structured task delegation and deadline tracking.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Student Partner</div>
+            <div class="exp-company">Applystart</div>
+          </div>
+          <div class="exp-date">2024 — 2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Generated <strong>150+ prospective student leads</strong> through structured outreach via email, phone, and WhatsApp.</li>
+          <li>Converted <strong>40–60% of outreach targets</strong> into active organisation connections through consultative, needs-based communication.</li>
+          <li>Managed the full outreach pipeline <strong>independently</strong> — from initial contact to successful handoff — with no supervisor oversight.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">Finance & Budget Coordinator</div>
+            <div class="exp-company">Silver Lining BD</div>
+          </div>
+          <div class="exp-date">2020 — 2022</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Tracked income and expenditure across <strong>4–10 projects</strong> — including donations and operational costs — to maintain accurate financial records.</li>
+          <li>Built project feasibility budgets that <strong>informed go/no-go decisions</strong> for each initiative.</li>
+          <li>Produced structured financial reports used directly by leadership for resource allocation decisions.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="cases-section" style="padding: 100px 0;">
+  <div class="section" style="padding-top: 0; padding-bottom: 0;">
+    <p class="section-tag reveal">Case Studies</p>
+    <h2 class="section-title reveal">Real Problems.<br>Real Decisions.</h2>
+    <div class="case-grid">
+
+      <div class="case-card reveal">
+        <p class="case-num">Case Study 01</p>
+        <h3 class="case-title">Keeping the Lights On: Managing a Contractor Crisis Under Deadline</h3>
+        <p class="case-location">📍 Texas, USA · Property Maintenance</p>
+        <div class="case-stats">
+          <div>
+            <span class="case-stat-val">24hrs</span>
+            <span class="case-stat-label">Resolution Time</span>
+          </div>
+          <div>
+            <span class="case-stat-val">1 night</span>
+            <span class="case-stat-label">Hotel Sponsored</span>
+          </div>
+          <div>
+            <span class="case-stat-val">0</span>
+            <span class="case-stat-label">Complaints</span>
+          </div>
+        </div>
+        <p class="case-body">
+          A bathroom leak complaint came in with a deadline I'd personally committed to. Mid-coordination, 
+          the contractor directed <strong>Islamophobic slurs</strong> at me and became unworkable. 
+          I terminated his contract immediately, arranged same-day motel accommodation for the resident 
+          at the company's expense, sourced a replacement contractor overnight, and delivered the repair 
+          before the resident checked out the next morning.
+          <br><br>
+          The resident returned to a fully repaired home with no knowledge of what had unfolded behind the scenes.
+        </p>
+        <div class="case-lesson">
+          "Professionalism is not what you do when things go right — it's what you do when everything goes wrong at once."
+        </div>
+      </div>
+
+      <div class="case-card reveal">
+        <p class="case-num">Case Study 02</p>
+        <h3 class="case-title">The $3,000 Loss That Protected a $200,000/Month Account</h3>
+        <p class="case-location">📍 Florida, USA · Property Maintenance</p>
+        <div class="case-stats">
+          <div>
+            <span class="case-stat-val">$3K</span>
+            <span class="case-stat-label">Loss Absorbed</span>
+          </div>
+          <div>
+            <span class="case-stat-val">$200K</span>
+            <span class="case-stat-label">Monthly Account Retained</span>
+          </div>
+          <div>
+            <span class="case-stat-val">0</span>
+            <span class="case-stat-label">Clients Lost</span>
+          </div>
+        </div>
+        <p class="case-body">
+          A driveway project hit two simultaneous crises: a <strong>homeowner miscommunication</strong> 
+          about which solution was approved, and an <strong>HOA compliance violation</strong> mid-build. 
+          I halted all work immediately, pulled the city permit, and attempted to resolve the 
+          miscommunication — the homeowner wouldn't budge.
+          <br><br>
+          I made a deliberate commercial decision: absorb the $3,000 loss and complete the project 
+          to their standard. The account — generating $200,000/month — remained intact.
+        </p>
+        <div class="case-lesson">
+          "Not every battle is worth fighting. I calculated what the relationship was actually worth and made the smarter call."
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section class="certs-section">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 60px 60px;">
+    <p class="section-tag reveal" style="color: var(--accent-gold);">Education & Certifications</p>
+    <h2 class="section-title reveal" style="color: var(--white); margin-bottom: 40px;">Credentials</h2>
+  </div>
+  <div class="certs-inner">
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">BBA — Management Studies</div>
+        <div class="cert-issuer">Bangladesh University of Professionals · 2023–2027</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-name">Data Analytics Certification</div>
+        <div class="cert-issuer">BUP Career Club</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🌐</div>
+      <div>
+        <div class="cert-name">Fundamentals of Digital Marketing</div>
+        <div class="cert-issuer">Google Digital Garage · Credential: Z2Q MXN BA9</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏫</div>
+      <div>
+        <div class="cert-name">Higher Secondary — Business Studies</div>
+        <div class="cert-issuer">Government Commerce College, Chittagong</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Md. Anas</div>
+  <div class="footer-links">
+    <a href="mailto:anasmuhammed8945@gmail.com">anasmuhammed8945@gmail.com</a>
+    <a href="tel:+8801902844579">+880 1902 844579</a>
+    <a href="#">Dhaka, Bangladesh · Open to Remote Worldwide</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
